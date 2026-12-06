@@ -40,7 +40,7 @@ export type ListWorkflowsResponse = z.infer<typeof ListWorkflowsResponseSchema>;
 
 export const RunGraphInputSchema = z.object({
   workflow: z.string().min(1).max(100),
-  inputs: z.record(z.unknown()).optional(),
+  inputs: z.record(z.string(), z.unknown()).optional(),
   enableCheckpointing: z.boolean().optional(),
   enableAuditTrail: z.boolean().optional(),
 });
@@ -58,7 +58,7 @@ export type GraphEvent = z.infer<typeof GraphEventSchema>;
 export const RunGraphResponseSchema = z.object({
   workflow: z.string(),
   status: z.enum(['completed', 'failed']),
-  finalState: z.record(z.unknown()),
+  finalState: z.record(z.string(), z.unknown()),
   stepsExecuted: z.number(),
   nodesExecuted: z.number(),
   durationMs: z.number(),
@@ -99,7 +99,7 @@ export type QueryTraceInput = z.infer<typeof QueryTraceInputSchema>;
 
 export const QueryTraceResponseSchema = z.object({
   runId: z.string(),
-  events: z.array(z.record(z.unknown())),
+  events: z.array(z.record(z.string(), z.unknown())),
   totalEvents: z.number(),
   truncated: z.boolean(),
   source: z.enum(['disk', 'not_found']),
